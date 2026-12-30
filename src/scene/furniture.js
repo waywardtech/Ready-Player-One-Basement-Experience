@@ -204,7 +204,7 @@ export function buildFurniture(scene, interactables) {
   couchWest.rotation.y = Math.PI / 2;
 
   // Copy of Batman: The Dark Knight Returns ("Batman Returns") Graphic Novel lying on the sofa!
-  const batmanCovTex = loadRealTexture('/assets/books/batman.jpg');
+  const batmanCovTex = loadRealTexture('assets/books/batman.jpg');
   const batPagesMat = new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.85 });
   const batmanBook = new THREE.Mesh(
     new THREE.BoxGeometry(0.19, 0.018, 0.27),
@@ -346,7 +346,7 @@ export function buildFurniture(scene, interactables) {
 
   // 1) Heavily read REAL DRAGON Magazine (coffee ring, dog-ear, & Ogden Morrow mailing label!)
   const dragonMag = createWornMagazineMesh(
-    '/assets/magazines/dragon.jpg',
+    'assets/magazines/dragon.jpg',
     8501,
     { dogEar: true, coffeeRing: { x: 0.72, y: 0.68, r: 44 }, mailingLabel: true },
     0.22,
@@ -364,7 +364,7 @@ export function buildFurniture(scene, interactables) {
 
   // 2) Dog-eared REAL STARLOG Magazine
   const starlogMag = createWornMagazineMesh(
-    '/assets/magazines/starlog.jpg',
+    'assets/magazines/starlog.jpg',
     8502,
     { dogEar: true, coffeeRing: { x: 0.28, y: 0.34, r: 36 }, mailingLabel: false },
     0.215,
@@ -382,7 +382,7 @@ export function buildFurniture(scene, interactables) {
 
   // 3) Scuffed REAL ELECTRONIC GAMES Magazine (1983) on lower shelf (Clickable!)
   const egMag = createWornMagazineMesh(
-    '/assets/magazines/electronic.jpg',
+    'assets/magazines/electronic.jpg',
     8503,
     { dogEar: true, mailingLabel: true },
     0.22,
@@ -630,15 +630,15 @@ export function buildFurniture(scene, interactables) {
 
     const shelfLevels = [0.06, 0.44, 0.82, 1.2, 1.58, 2.04];
     const heroBooks = [
-      { id: 'phb', url: '/assets/books/phb.jpg', title: "AD&D Player's Handbook" },
-      { id: 'dmg', url: '/assets/books/dmg.jpg', title: "AD&D Dungeon Masters Guide" },
-      { id: 'mm', url: '/assets/books/mm.jpg', title: 'AD&D Monster Manual' },
-      { id: 'tomb', url: '/assets/books/tomb.jpg', title: 'S1: Tomb of Horrors' },
-      { id: 'dune', url: '/assets/books/dune.jpg', title: 'Dune — Frank Herbert' },
-      { id: 'hobbit', url: '/assets/books/hobbit.jpg', title: 'The Hobbit' },
-      { id: 'lotr', url: '/assets/books/lotr.jpg', title: 'The Fellowship of the Ring' },
-      { id: 'neuromancer', url: '/assets/books/neuromancer.jpg', title: 'Neuromancer' },
-      { id: 'watchmen', url: '/assets/books/watchmen.jpg', title: 'Watchmen' },
+      { id: 'phb', url: 'assets/books/phb.jpg', title: "AD&D Player's Handbook" },
+      { id: 'dmg', url: 'assets/books/dmg.jpg', title: "AD&D Dungeon Masters Guide" },
+      { id: 'mm', url: 'assets/books/mm.jpg', title: 'AD&D Monster Manual' },
+      { id: 'tomb', url: 'assets/books/tomb.jpg', title: 'S1: Tomb of Horrors' },
+      { id: 'dune', url: 'assets/books/dune.jpg', title: 'Dune — Frank Herbert' },
+      { id: 'hobbit', url: 'assets/books/hobbit.jpg', title: 'The Hobbit' },
+      { id: 'lotr', url: 'assets/books/lotr.jpg', title: 'The Fellowship of the Ring' },
+      { id: 'neuromancer', url: 'assets/books/neuromancer.jpg', title: 'Neuromancer' },
+      { id: 'watchmen', url: 'assets/books/watchmen.jpg', title: 'Watchmen' },
     ];
     shelfLevels.forEach((sy, idx) => {
       const plank = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.032, d), mediumWoodMat);
@@ -730,11 +730,11 @@ export function buildFurniture(scene, interactables) {
 
   // Pack the crate with REAL 600x600 12-inch vinyl LP album covers (with subtle ring wear!)
   const albumUrls = [
-    '/assets/records/darkside.jpg',
-    '/assets/records/rush2112.jpg',
-    '/assets/records/devo.jpg',
-    '/assets/records/neworder.jpg',
-    '/assets/records/oingo.jpg',
+    'assets/records/darkside.jpg',
+    'assets/records/rush2112.jpg',
+    'assets/records/devo.jpg',
+    'assets/records/neworder.jpg',
+    'assets/records/oingo.jpg',
   ];
   const albumTextures = albumUrls.map((u) => loadWeatheredVinylTexture(u));
   const sleeveEdgeMat = new THREE.MeshStandardMaterial({ color: 0xe6decb, roughness: 0.85 });

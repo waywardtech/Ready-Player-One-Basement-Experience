@@ -216,7 +216,7 @@ export function buildElectronics(scene, interactables) {
   // 12-inch LaserDisc Sleeves (Real Ladyhawke cover) leaning against credenza!
   const ldSleeve1 = new THREE.Mesh(
     new THREE.BoxGeometry(0.31, 0.31, 0.008),
-    new THREE.MeshStandardMaterial({ map: loadRealTexture('/assets/posters/ladyhawke.jpg'), roughness: 0.45 })
+    new THREE.MeshStandardMaterial({ map: loadRealTexture('assets/posters/ladyhawke.jpg'), roughness: 0.45 })
   );
   ldSleeve1.position.set(1.94, 0.16, 0.18);
   ldSleeve1.rotation.set(-0.14, -0.35, 0.12);
@@ -485,7 +485,7 @@ export function buildElectronics(scene, interactables) {
       stereoGroup.add(grille);
 
       // Original Art of Noise — "Paranoimia" (1986) Single sitting right on top of the left walnut speaker!
-      const paranoimiaTex = loadWeatheredVinylTexture('/assets/records/paranoimia.jpg');
+      const paranoimiaTex = loadWeatheredVinylTexture('assets/records/paranoimia.jpg');
       const sleeveEdge = new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.82 });
       const paranoimiaSingle = new THREE.Mesh(
         new THREE.BoxGeometry(0.31, 0.008, 0.31),

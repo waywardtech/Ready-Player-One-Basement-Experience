@@ -2,6 +2,8 @@
 
 ![Aech's Basement viewed from the top of the carpeted stairs in cozy dim lamp, CRT, and arcade glow](press/stairs-spawn.png)
 
+**▶ Try it live: https://waywardtech.github.io/Ready-Player-One-Basement-Experience/**
+
 **Step inside Aech’s invite-only 1980s virtual chatroom from Ernest Cline’s *Ready Player One* — play 6 original 1980s arcade cabinets, spin real vinyl on a working Pioneer SX-780 Hi-Fi, pull books off the shelves to read, and flip through worn copies of *Dragon* and *Starlog* on the coffee table.**
 
 *You materialize at the top of a carpeted staircase just inside a closed basement door that doesn’t open and doesn’t lead anywhere. Below you, warm tungsten table lamps pool across a U-shaped ring of Herculon plaid and corduroy couches while dust motes drift lazily through the air. Along the far wood-paneled wall, six glowing arcade cabinets hum in attract mode — led by a neon-blue TRON upright — while Art of Noise’s "Paranoimia" spins on a Technics turntable across the room.*

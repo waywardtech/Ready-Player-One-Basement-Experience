@@ -10,7 +10,7 @@ export const VINYL_CATALOG = [
     artist: 'The Art of Noise (feat. Max Headroom)',
     album: 'Paranoimia (12" Single)',
     year: '1986 · China / Chrysalis',
-    cover: '/assets/records/paranoimia.jpg',
+    cover: 'assets/records/paranoimia.jpg',
     location: 'Sitting on top of the left walnut speaker',
     tracks: [
       'A1. Paranoimia (Extended Version) — 6:40',
@@ -24,7 +24,7 @@ export const VINYL_CATALOG = [
     artist: 'Pink Floyd',
     album: 'The Dark Side of the Moon',
     year: '1973 · Harvest / Capitol',
-    cover: '/assets/records/darkside.jpg',
+    cover: 'assets/records/darkside.jpg',
     location: 'Vinyl LP Crate',
     tracks: [
       'A1. Speak to Me / Breathe — 3:57',
@@ -40,7 +40,7 @@ export const VINYL_CATALOG = [
     artist: 'Rush',
     album: '2112',
     year: '1976 · Mercury Records',
-    cover: '/assets/records/rush2112.jpg',
+    cover: 'assets/records/rush2112.jpg',
     location: 'Vinyl LP Crate',
     tracks: [
       'A1. 2112: I. Overture / II. The Temples of Syrinx — 20:34',
@@ -55,7 +55,7 @@ export const VINYL_CATALOG = [
     artist: 'Devo',
     album: 'Freedom of Choice',
     year: '1980 · Warner Bros.',
-    cover: '/assets/records/devo.jpg',
+    cover: 'assets/records/devo.jpg',
     location: 'Leaning against the Vinyl LP Crate',
     tracks: [
       'A1. Girl U Want — 2:55',
@@ -71,7 +71,7 @@ export const VINYL_CATALOG = [
     artist: 'New Order',
     album: 'Power, Corruption & Lies',
     year: '1983 · Factory Records',
-    cover: '/assets/records/neworder.jpg',
+    cover: 'assets/records/neworder.jpg',
     location: 'Vinyl LP Crate',
     tracks: [
       'A1. Age of Consent — 5:16',
@@ -86,7 +86,7 @@ export const VINYL_CATALOG = [
     artist: 'Oingo Boingo',
     album: "Dead Man's Party",
     year: '1985 · MCA Records',
-    cover: '/assets/records/oingo.jpg',
+    cover: 'assets/records/oingo.jpg',
     location: 'Vinyl LP Crate',
     tracks: [
       'A1. Just Another Day — 5:14',
@@ -102,7 +102,7 @@ export const READABLE_ITEMS = {
   tomb: {
     title: 'AD&D Module S1: Tomb of Horrors',
     meta: 'Gary Gygax · TSR Games (1978) · Open on Coffee Table',
-    cover: '/assets/books/tomb.jpg',
+    cover: 'assets/books/tomb.jpg',
     pages: [
       {
         heading: 'BACKGROUND & LEGEND OF ACERERAK',
@@ -124,7 +124,7 @@ export const READABLE_ITEMS = {
   dragon: {
     title: 'DRAGON Magazine — Issue #100',
     meta: 'TSR Periodicals · August 1985 · Cover Price $3.50 (Heavily Worn)',
-    cover: '/assets/magazines/dragon.jpg',
+    cover: 'assets/magazines/dragon.jpg',
     pages: [
       {
         heading: 'EDITORIAL: ONE HUNDRED ISSUES OF ADVENTURE',
@@ -141,7 +141,7 @@ export const READABLE_ITEMS = {
   starlog: {
     title: 'STARLOG Magazine — Collector Issue',
     meta: 'O’Quinn Studios · Sci-Fi & Fantasy Cinema Monthly (Dog-Eared)',
-    cover: '/assets/magazines/starlog.jpg',
+    cover: 'assets/magazines/starlog.jpg',
     pages: [
       {
         heading: 'ON LOCATION WITH LADYHAWKE & 1980s FANTASY CINEMA',
@@ -158,7 +158,7 @@ export const READABLE_ITEMS = {
   electronic: {
     title: 'ELECTRONIC GAMES Magazine',
     meta: 'Reese Communications · 1983 · Arcade & Home Console Strategy',
-    cover: '/assets/magazines/electronic.jpg',
+    cover: 'assets/magazines/electronic.jpg',
     pages: [
       {
         heading: 'MASTERING THE GOLDEN AGE: TRON, JOUST & ROBOTRON',
@@ -175,7 +175,7 @@ export const READABLE_ITEMS = {
   batman: {
     title: 'Batman: The Dark Knight Returns',
     meta: 'Frank Miller, Klaus Janson & Lynn Varley · DC Comics (1986) · Resting on Sofa',
-    cover: '/assets/books/batman.jpg',
+    cover: 'assets/books/batman.jpg',
     pages: [
       {
         heading: 'BOOK ONE: THE DARK KNIGHT RETURNS',
@@ -192,7 +192,7 @@ export const READABLE_ITEMS = {
   phb: {
     title: "AD&D Player's Handbook (1st Edition)",
     meta: 'Gary Gygax · TSR Hobbies (1978)',
-    cover: '/assets/books/phb.jpg',
+    cover: 'assets/books/phb.jpg',
     pages: [
       {
         heading: 'CHARACTER CLASSES & ABILITY SCORES',
@@ -209,7 +209,7 @@ export const READABLE_ITEMS = {
   dmg: {
     title: "AD&D Dungeon Masters Guide (1st Edition)",
     meta: 'Gary Gygax · TSR Hobbies (1979)',
-    cover: '/assets/books/dmg.jpg',
+    cover: 'assets/books/dmg.jpg',
     pages: [
       {
         heading: 'COMBAT TABLES & SAVING THROWS',
@@ -226,7 +226,7 @@ export const READABLE_ITEMS = {
   mm: {
     title: 'AD&D Monster Manual (1st Edition)',
     meta: 'Gary Gygax · TSR Hobbies (1977)',
-    cover: '/assets/books/mm.jpg',
+    cover: 'assets/books/mm.jpg',
     pages: [
       {
         heading: 'BEHOLDER (Eye Tyrant) — AC 0/2/7 · HD 45-75 HP',
@@ -243,7 +243,7 @@ export const READABLE_ITEMS = {
   dune: {
     title: 'Dune',
     meta: 'Frank Herbert · Ace Books (1965 / 1984 Edition)',
-    cover: '/assets/books/dune.jpg',
+    cover: 'assets/books/dune.jpg',
     pages: [
       {
         heading: 'BOOK ONE: ARRAKIS — THE DESERT PLANET',
@@ -255,7 +255,7 @@ export const READABLE_ITEMS = {
   hobbit: {
     title: 'The Hobbit',
     meta: 'J.R.R. Tolkien · Del Rey / Ballantine',
-    cover: '/assets/books/hobbit.jpg',
+    cover: 'assets/books/hobbit.jpg',
     pages: [
       {
         heading: 'CHAPTER I: AN UNEXPECTED PARTY',
@@ -267,7 +267,7 @@ export const READABLE_ITEMS = {
   lotr: {
     title: 'The Lord of the Rings: The Fellowship of the Ring',
     meta: 'J.R.R. Tolkien · Del Rey Books',
-    cover: '/assets/books/lotr.jpg',
+    cover: 'assets/books/lotr.jpg',
     pages: [
       {
         heading: 'THE COUNCIL OF ELROND',
@@ -279,7 +279,7 @@ export const READABLE_ITEMS = {
   neuromancer: {
     title: 'Neuromancer',
     meta: 'William Gibson · Ace Science Fiction (1984)',
-    cover: '/assets/books/neuromancer.jpg',
+    cover: 'assets/books/neuromancer.jpg',
     pages: [
       {
         heading: 'CHIBA CITY BLUES & CYBERSPACE',
@@ -291,7 +291,7 @@ export const READABLE_ITEMS = {
   watchmen: {
     title: 'Watchmen',
     meta: 'Alan Moore & Dave Gibbons · DC Comics (1986–1987)',
-    cover: '/assets/books/watchmen.jpg',
+    cover: 'assets/books/watchmen.jpg',
     pages: [
       {
         heading: 'CHAPTER I: AT MIDNIGHT, ALL THE AGENTS...',
@@ -307,7 +307,7 @@ export function getReadableItem(id, fallbackTitle = 'Classic 1980s Volume') {
   return {
     title: fallbackTitle,
     meta: 'Aech’s Basement Library Archive · 1980s Edition',
-    cover: '/assets/books/phb.jpg',
+    cover: 'assets/books/phb.jpg',
     pages: [
       {
         heading: fallbackTitle.toUpperCase(),

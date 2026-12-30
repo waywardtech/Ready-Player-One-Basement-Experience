@@ -33,7 +33,7 @@ export function buildPosters(scene, interactables) {
   const posterCatalog = [
     // South Wall (flanking the RCA TV & Media Wall)
     {
-      url: '/assets/posters/empire.jpg',
+      url: 'assets/posters/empire.jpg',
       title: 'The Empire Strikes Back (1980)',
       pos: [-3.4, 1.62, 4.17],
       rotY: Math.PI,
@@ -42,7 +42,7 @@ export function buildPosters(scene, interactables) {
       framed: true,
     },
     {
-      url: '/assets/posters/ladyhawke.jpg',
+      url: 'assets/posters/ladyhawke.jpg',
       title: 'Ladyhawke (1985)',
       pos: [2.65, 1.62, 4.17],
       rotY: Math.PI,
@@ -52,7 +52,7 @@ export function buildPosters(scene, interactables) {
     },
     // North Wall (beside bookshelves & above Pioneer Hi-Fi Stereo)
     {
-      url: '/assets/posters/xmen.jpg',
+      url: 'assets/posters/xmen.jpg',
       title: 'The Uncanny X-Men #141: Days of Future Past',
       pos: [-2.85, 1.65, -4.17],
       rotY: 0,
@@ -61,7 +61,7 @@ export function buildPosters(scene, interactables) {
       framed: false,
     },
     {
-      url: '/assets/posters/rush2112.jpg',
+      url: 'assets/posters/rush2112.jpg',
       title: 'Rush — 2112 (The Temples of Syrinx)',
       pos: [1.35, 1.78, -4.17],
       rotY: 0,
@@ -70,7 +70,7 @@ export function buildPosters(scene, interactables) {
       framed: true,
     },
     {
-      url: '/assets/posters/raiders.jpg',
+      url: 'assets/posters/raiders.jpg',
       title: 'Raiders of the Lost Ark (1981)',
       pos: [3.8, 1.68, -4.17],
       rotY: 0,
@@ -80,7 +80,7 @@ export function buildPosters(scene, interactables) {
     },
     // West Wall (along staircase & beside cassette rack)
     {
-      url: '/assets/posters/bladerunner.jpg',
+      url: 'assets/posters/bladerunner.jpg',
       title: 'Blade Runner (1982)',
       pos: [-4.97, 1.65, 3.22],
       rotY: Math.PI / 2,
@@ -89,7 +89,7 @@ export function buildPosters(scene, interactables) {
       framed: true,
     },
     {
-      url: '/assets/posters/wargames.jpg',
+      url: 'assets/posters/wargames.jpg',
       title: 'WarGames (1983)',
       pos: [-4.97, 1.65, 0.15],
       rotY: Math.PI / 2,
@@ -98,7 +98,7 @@ export function buildPosters(scene, interactables) {
       framed: false,
     },
     {
-      url: '/assets/posters/revenge.jpg',
+      url: 'assets/posters/revenge.jpg',
       title: 'Return of the Jedi (1983)',
       pos: [-4.97, 2.15, -2.0],
       rotY: Math.PI / 2,

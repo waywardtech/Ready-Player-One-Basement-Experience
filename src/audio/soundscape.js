@@ -32,37 +32,37 @@ export class BasementSoundscape {
       {
         id: 'paranoimia',
         title: 'Art of Noise — Paranoimia (1986 Single)',
-        audioUrl: '/assets/audio/paranoimia.m4a',
+        audioUrl: 'assets/audio/paranoimia.m4a',
         labelColor: 0xe63946,
       },
       {
         id: 'darkside',
         title: 'Pink Floyd — Brain Damage (Dark Side of the Moon)',
-        audioUrl: '/assets/audio/darkside.m4a',
+        audioUrl: 'assets/audio/darkside.m4a',
         labelColor: 0x1b7fd4,
       },
       {
         id: 'rush2112',
         title: 'Rush — 2112 (Overture / Temples of Syrinx)',
-        audioUrl: '/assets/audio/rush2112.m4a',
+        audioUrl: 'assets/audio/rush2112.m4a',
         labelColor: 0xd93829,
       },
       {
         id: 'devo',
         title: 'Devo — Whip It (Freedom of Choice)',
-        audioUrl: '/assets/audio/devo.m4a',
+        audioUrl: 'assets/audio/devo.m4a',
         labelColor: 0xf2c94c,
       },
       {
         id: 'neworder',
         title: 'New Order — Blue Monday (Power, Corruption & Lies)',
-        audioUrl: '/assets/audio/neworder.m4a',
+        audioUrl: 'assets/audio/neworder.m4a',
         labelColor: 0x2ecc71,
       },
       {
         id: 'oingo',
         title: "Oingo Boingo — Dead Man's Party",
-        audioUrl: '/assets/audio/oingo.m4a',
+        audioUrl: 'assets/audio/oingo.m4a',
         labelColor: 0x9b59b6,
       },
     ];
@@ -149,7 +149,7 @@ export class BasementSoundscape {
   _loadAndPlayCurrentTrack() {
     if (!this.audioEl) return;
     const track = this.tracks[this.trackIndex];
-    const targetPath = new URL(track.audioUrl, window.location.origin).href;
+    const targetPath = new URL(track.audioUrl, window.location.href).href;
     if (this.audioEl.src !== targetPath) {
       this.audioEl.src = track.audioUrl;
       this.audioEl.load();
