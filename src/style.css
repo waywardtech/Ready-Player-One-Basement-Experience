@@ -1,0 +1,614 @@
+:root {
+  --bg: #0b0908;
+  --panel: rgba(18, 14, 12, 0.86);
+  --border: rgba(232, 168, 86, 0.35);
+  --accent: #f0a444;
+  --accent-glow: rgba(240, 164, 68, 0.35);
+  --cyan: #57d8ff;
+  --text: #f3ece2;
+  --muted: #b8a895;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  user-select: none;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Entry Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(16, 11, 8, 0.55) 0%, rgba(7, 5, 4, 0.88) 100%);
+  backdrop-filter: blur(6px);
+  padding: 1.5rem;
+}
+
+.overlay-card {
+  width: min(560px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem 2.2rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 40px rgba(240, 164, 68, 0.08);
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+  margin-bottom: 0.65rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-shadow: 0 0 24px var(--accent-glow);
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  text-align: left;
+  font-size: 0.84rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 1.6rem;
+}
+
+kbd {
+  display: inline-block;
+  font-family: 'Consolas', monospace;
+  font-size: 0.75rem;
+  padding: 0.12rem 0.42rem;
+  margin-right: 0.2rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--accent);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #160e07;
+  background: linear-gradient(135deg, #f6ba63, #d8832c);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(240, 164, 68, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.hint {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* HUD */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.hud-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Consolas', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(12, 10, 9, 0.65);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ce38a;
+  box-shadow: 0 0 8px #4ce38a;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  font-family: inherit;
+  font-size: 0.78rem;
+  color: var(--text);
+  background: rgba(12, 10, 9, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.hud-btn:hover {
+  border-color: var(--accent);
+  background: rgba(30, 22, 16, 0.85);
+}
+
+.hud-btn strong {
+  color: var(--accent);
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 240, 215, 0.75);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.crosshair.active {
+  transform: translate(-50%, -50%) scale(1.65);
+  border-color: var(--accent);
+}
+
+.interact-prompt {
+  position: absolute;
+  top: calc(50% + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(14, 11, 9, 0.82);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  backdrop-filter: blur(6px);
+}
+
+.key-pill {
+  font-family: 'Consolas', monospace;
+  font-size: 0.72rem;
+  color: #160e07;
+  background: var(--accent);
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.toast {
+  position: absolute;
+  bottom: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(540px, 90vw);
+  text-align: center;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  background: rgba(16, 12, 10, 0.88);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.viewpoints {
+  display: flex;
+  gap: 0.45rem;
+  background: rgba(12, 10, 9, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 0.3rem;
+  backdrop-filter: blur(8px);
+}
+
+.vp-btn {
+  font-family: 'Consolas', monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.vp-btn:hover,
+.vp-btn.active {
+  color: var(--text);
+  background: rgba(240, 164, 68, 0.22);
+}
+
+@media (max-width: 600px) {
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Interactive Modals (Reader, Vinyl Crate, Hi-Fi Deck, Playable Arcade) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 5, 4, 0.78);
+  backdrop-filter: blur(8px);
+  padding: 1.2rem;
+}
+
+.modal-card {
+  width: min(760px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(18, 15, 13, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.modal-header h2 {
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+
+.modal-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.modal-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.modal-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Book & Magazine Reader */
+.reader-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.25rem;
+}
+
+.reader-cover {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+.vintage-paper {
+  background: #ece0c4;
+  color: #241b12;
+  border-radius: 6px;
+  padding: 1.3rem 1.4rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.62;
+  box-shadow: inset 0 0 24px rgba(120, 86, 40, 0.24);
+}
+
+.vintage-paper h3 {
+  font-size: 1.05rem;
+  color: #6b1d14;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.03em;
+}
+
+.paper-aside {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(80, 52, 24, 0.35);
+  font-family: 'Consolas', monospace;
+  font-size: 0.8rem;
+  color: #5e2218;
+}
+
+.reader-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+.page-counter {
+  font-family: 'Consolas', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Vinyl Crate Browser */
+.vinyl-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.25rem;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.album-tile {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.album-tile.selected {
+  border-color: var(--accent);
+  background: rgba(240, 164, 68, 0.14);
+}
+
+.album-tile.playing {
+  box-shadow: 0 0 0 1px #4ce38a;
+}
+
+.album-tile img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+}
+
+.album-tile span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.album-tile small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.album-hero {
+  width: 150px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.65rem;
+}
+
+.album-loc {
+  font-size: 0.76rem;
+  color: var(--cyan);
+  margin: 0.35rem 0 0.7rem;
+}
+
+.tracklist {
+  list-style: none;
+  font-family: 'Consolas', monospace;
+  font-size: 0.76rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.28rem;
+}
+
+/* Working Hi-Fi Deck */
+.hifi-face {
+  background: linear-gradient(180deg, #24262b, #16181c);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 1.15rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.vu-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 0.85rem;
+  align-items: center;
+  background: #0a0e14;
+  border-radius: 8px;
+  padding: 0.85rem;
+}
+
+.vu-meter span {
+  display: block;
+  font-family: 'Consolas', monospace;
+  font-size: 0.68rem;
+  color: #ffd07a;
+  margin-bottom: 0.3rem;
+}
+
+.vu-bar-bg {
+  height: 12px;
+  background: #23190d;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.vu-bar-fill {
+  height: 100%;
+  width: 15%;
+  background: linear-gradient(90deg, #ffbe4a, #ff7b29, #ff3838);
+  transition: width 0.06s linear;
+}
+
+.hifi-now-playing small {
+  display: block;
+  font-family: 'Consolas', monospace;
+  font-size: 0.7rem;
+  color: var(--cyan);
+}
+
+.hifi-now-playing strong {
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.hifi-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.active-btn {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: rgba(240, 164, 68, 0.16) !important;
+}
+
+.hifi-sliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.hifi-sliders label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.hifi-sliders input[type='range'] {
+  accent-color: var(--accent);
+}
+
+/* Playable CRT Arcade Cabinet */
+.arcade-card {
+  width: min(600px, 96vw);
+  text-align: center;
+}
+
+.crt-bezel {
+  display: inline-block;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0b0c10;
+  border: 2px solid var(--arc-accent, #38e8ff);
+  box-shadow: 0 0 32px rgba(56, 232, 255, 0.16);
+}
+
+#arcade-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.arcade-controls {
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+@media (max-width: 680px) {
+  .reader-body,
+  .vinyl-layout,
+  .vu-row,
+  .hifi-sliders {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Basement — Ready Player One VR Experience</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="3D interactive recreation of Aech's Basement"></canvas>
+
+    <!-- Entry Overlay -->
+    <div id="entry-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+      <div class="overlay-card">
+        <p class="eyebrow">OASIS PRIVATE CHATROOM // INVITE ONLY</p>
+        <h1 id="entry-title">THE BASEMENT</h1>
+        <p class="subtitle">
+          A photorealistic 3D &amp; WebXR recreation of Aech’s Basement from Ernest Cline’s
+          <em>Ready Player One</em> — modeled after Ogden Morrow’s late-1980s rec room.
+        </p>
+
+        <div class="controls-grid">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk / Climb Stairs</div>
+          <div><kbd>Mouse</kbd> Look Around</div>
+          <div><kbd>Click</kbd> / <kbd>E</kbd> Interact with Props</div>
+          <div><kbd>L</kbd> Toggle Overhead Lights</div>
+          <div><kbd>M</kbd> Mute / Unmute Audio</div>
+          <div><kbd>1</kbd>–<kbd>4</kbd> Camera Viewpoints</div>
+        </div>
+
+        <button id="enter-btn" class="primary-btn" type="button">
+          ENTER THE BASEMENT
+        </button>
+        <p class="hint">Click anywhere after entering to lock mouse • Press <kbd>ESC</kbd> for menu</p>
+      </div>
+    </div>
+
+    <!-- Minimal In-World HUD -->
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="badge">
+          <span class="dot"></span>
+          <span>AECH'S BASEMENT // 1988</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-lights" class="hud-btn" type="button" title="Toggle Overhead Lights (L)">
+            Lights: <strong id="lights-state">Dim Mood</strong>
+          </button>
+          <button id="btn-audio" class="hud-btn" type="button" title="Toggle Spatial Audio (M)">
+            Audio: <strong id="audio-state">On</strong>
+          </button>
+          <div id="vr-slot"></div>
+        </div>
+      </div>
+
+      <div id="crosshair" class="crosshair" aria-hidden="true"></div>
+
+      <div id="interact-prompt" class="interact-prompt hidden">
+        <span class="key-pill">E / Click</span>
+        <span id="interact-label">Inspect</span>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <div class="hud-bottom">
+        <div class="viewpoints">
+          <button class="vp-btn" data-vp="0" type="button">1 · Stairs</button>
+          <button class="vp-btn" data-vp="1" type="button">2 · Lounge</button>
+          <button class="vp-btn" data-vp="2" type="button">3 · Arcade</button>
+          <button class="vp-btn" data-vp="3" type="button">4 · Stereo</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
